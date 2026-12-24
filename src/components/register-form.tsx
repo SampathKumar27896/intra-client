@@ -14,6 +14,7 @@ import fetcher from '../app/api/fetcher';
 import { Formik } from 'formik';
 import { useRouter } from 'next/navigation';
 import { TypeRegisterForm } from '@/app/types'
+import Image from 'next/image';
 export function RegisterForm({
   className,
   ...props
@@ -29,12 +30,16 @@ export function RegisterForm({
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
-        <CardHeader>
+         <div className="flex flex-row w-full p-4">
+            <Image src="/login.png" height={100} width={100} alt='login' className="size-24 shrink-0 rounded-full object-cover sm:size-20 md:size-[100px] border-1 border-solid border-gray-200"/>
+        
+        <CardHeader className="min-w-0 flex-1 px-4 sm:pt-4">
           <CardTitle>Create your account</CardTitle>
           <CardDescription>
-            Enter your details
+            Join with me and enter into my musical journey
           </CardDescription>
         </CardHeader>
+          </div>
         <CardContent>
           <Formik
             initialValues={{ userName: '', email: '', password: '' , retypePassword: ''}}

@@ -14,6 +14,8 @@ import { useRouter } from 'next/navigation';
 import useSWRMutation from 'swr/mutation';
 import fetcher from '../app/api/fetcher';
 import { TypeLoginForm, TypeLoginResponse } from '@/app/types';
+import Image from 'next/image'
+
 export function LoginForm({
   className,
   ...props
@@ -35,13 +37,17 @@ export function LoginForm({
   return (
     
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
-        <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
+      <Card> 
+        <div className="flex flex-row w-full p-4">
+            <Image src="/login.png" height={100} width={100} alt='login' className="size-24 shrink-0 rounded-full object-cover sm:size-20 md:size-[100px] border-1 border-solid border-gray-200"/>
+        
+        <CardHeader className="min-w-0 flex-1 px-4 sm:pt-4">
+          <CardTitle>Welcome back</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            Login back to continue your musical journey
           </CardDescription>
         </CardHeader>
+          </div>
         <CardContent>
         <Formik
                     initialValues={{ email: '', password: ''}}
