@@ -11,20 +11,18 @@ const fetcher = async <TArg, TResponse>(
 ): Promise<TResponse> => {
     try {
       let result;
-      if(url === 'login') {
-            result = await axios.post('/api/auth/login', {
-            ...arg,
-          },{
-            headers: { 'Content-Type': 'application/json' },
-          });
-      } else {
-        result = await instance.post(url,{
-        ...arg,
-        });
-    }
+      if (url === 'login') {
+  result = await axios.post('/api/auth/login', { ...arg });
+} else if (url === 'register') {
+  result = await axios.post('/api/register', { ...arg });
+} else {
+  result = await instance.post(url, { ...arg });
+}
     toast(result.data.message);
     return result.data;
     }catch(error: unknown) {
+        console.error('Registration BFF error:', error);
+
       if (error instanceof AxiosError) {
         toast(error.response?.data?.message ?? "Something went wrong")
         return error.response?.data
@@ -42,7 +40,9 @@ const dataGetter = async(url: string) => {
     try {
       
          console.log("🔥 fetcher called with key:", url)
-    const result = await instance.get(url);
+    const result = await axios.get(`/api/${url}`, {
+  withCredentials: true,
+});
    
     if(result.data.statusCode === 401) {
       window.location.href = '/login';

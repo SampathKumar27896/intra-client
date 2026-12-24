@@ -1,0 +1,36 @@
+
+services:
+  intra-client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: intra-client
+
+    ports:
+      - "3005:3000"
+
+    env_file:
+      - .env
+
+    volumes:
+      - .:/app
+      - intra-client-node-modules:/app/node_modules
+      - intra-client-next-cache:/app/.next
+
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+    
+    networks:
+      - centauri-network
+
+    restart: unless-stopped
+
+volumes:
+  intra-client-node-modules:
+  intra-client-next-cache:
+
+networks:
+  centauri-network:
+    external: true
