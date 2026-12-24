@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react"
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import { StoreProvider } from './providers';
 import { Toaster } from 'sonner'
-
+import Loading from './loading';
 
 const geistSans = Inter({
   subsets: ["latin"],
@@ -32,9 +32,10 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased md:p-6 lg:p-8`}
         >
           <Toaster position="top-center"/>
-          <StoreProvider>
+          <Suspense fallback={<Loading/>}>
             {children}
-          </StoreProvider>
+          </Suspense>
+          
         </body>
     </html>
   );
